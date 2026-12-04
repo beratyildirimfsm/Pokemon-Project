@@ -5,7 +5,13 @@ The main idea of this project is a battle that takes place on a 10×10 board: th
 of the board, Pokemons can move around, and an attack only hits if the defender is within
 the range of the selected move.
 
+### How to Compile
+```
+gcc-Wall-Werror-Wextra *.c-o project
+```
+
 ### How to Run
 ```
 ./project
 ```
+
