@@ -7,7 +7,7 @@ the range of the selected move.
 
 ### How to Compile
 ```
-gcc-Wall-Werror-Wextra *.c-o project
+gcc -Wall -Werror -Wextra *.c -o project
 ```
 
 ### How to Run
