@@ -43,6 +43,19 @@ typedef struct Pokemon {
     Move moves[4];
 } Pokemon;
 
+typedef struct Player {
+    char name[40];
+    Pokemon pokemons[6];
+    int currentIndex;
+    Position position;
+} Player;
+
+typedef struct RoundLog {
+    int roundNumber;
+    char summary[200];
+} RoundLog;
+
+
 
 
 
