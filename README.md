@@ -1,0 +1,11 @@
+# Pokemon-Project
+
+Pokemon-Project is a Pokemon themed text-based strategy game.
+The main idea of this project is a battle that takes place on a 10×10 board: the active Pokemon of each player stands on a cell
+of the board, Pokemons can move around, and an attack only hits if the defender is within
+the range of the selected move.
+
+### How to Run
+```
+./project
+```
