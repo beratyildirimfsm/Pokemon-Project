@@ -25,7 +25,23 @@ typedef struct Move{
     int range;
 } Move;
 
+typedef struct Position {
+    int x;
+    int y;    
+} Position;
 
+typedef struct Pokemon {
+    char name[40];
+    Type types[2];
+    int maxHP;
+    int currentHP;
+    int attack;
+    int defense;
+    int spAtk;
+    int spDef;
+    int speed;
+    Move moves[4];
+} Pokemon;
 
 
 
