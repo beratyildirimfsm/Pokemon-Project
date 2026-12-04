@@ -45,7 +45,7 @@ typedef struct Pokemon {
 
 typedef struct Player {
     char name[40];
-    Pokemon pokemons[6];
+    Pokemon Pokemons[6];
     int currentIndex;
     Position position;
 } Player;
