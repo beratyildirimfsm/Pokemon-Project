@@ -56,18 +56,5 @@ typedef struct RoundLog {
 } RoundLog;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void initializeTypes(Type types[]);
 #endif
