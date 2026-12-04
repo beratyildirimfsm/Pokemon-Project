@@ -15,6 +15,15 @@ typedef struct Type {
     
 } Type;
 
+enum category {Physical_Attack, Special_Attack};
+
+typedef struct Move{
+    char name[40];
+    Type type;
+    enum category category;
+    float power;
+    int range;
+} Move;
 
 
 
