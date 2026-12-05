@@ -57,4 +57,5 @@ typedef struct RoundLog {
 
 
 void initializeTypes(Type Types[]);
+void initializeMoves(int *moveCount);
 #endif

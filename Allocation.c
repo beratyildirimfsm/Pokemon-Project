@@ -4,7 +4,7 @@
 #include "Engine.h"
 
 void initializeTypes(Type Types[]){
-    FILE* file = fopen("types.txt", "r");
+    FILE *file = fopen("types.txt", "r");
     if (file == NULL){
         printf("Error opening types.txt file.\n");
         exit(1);
@@ -20,5 +20,20 @@ void initializeTypes(Type Types[]){
         Types[i].effects[18].multiplier = 1;
     }
     fclose(file);
+}
+
+void initializeMoves(int *moveCount){
+    char line[256];
+    int count = 0;
+    FILE *fptr = fopen("moves.txt", "r");
+    if(fptr == NULL){
+        printf("Error opening moves.txt file. The program will now exit.\n");
+        exit(1);
+    }
+    while(fgets(line, sizeof(line), fptr) != NULL){
+        count++;
+    }
+    *moveCount = count;
+    fclose(fptr);
 }
 
