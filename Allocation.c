@@ -22,7 +22,7 @@ void initializeTypes(Type Types[]){
     fclose(file);
 }
 
-void initializeMoves(int *moveCount){
+void initializeMoves(int *moveCount, Move **Moves){
     char line[256];
     int count = 0;
     FILE *fptr = fopen("moves.txt", "r");
@@ -34,6 +34,20 @@ void initializeMoves(int *moveCount){
         count++;
     }
     *moveCount = count;
+
+    Move *list;
+    list = (Move *)malloc(count * sizeof(Move));
+    if (list == NULL) {
+    printf("Memory is not allocated. The program will now exit.\n");
+    exit(1);
+}   
+    char typeName[40];
+    char categoryName[40];
+    rewind(fptr);
+    for(int i=0; i<count; i++){
+        fscanf(fptr, "%s %s %s %f", list[i].name, typeName, categoryName, &list[i].power);
+    }
+    *Moves = list;
     fclose(fptr);
-}
+}    
 
