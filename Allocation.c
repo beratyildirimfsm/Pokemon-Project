@@ -22,7 +22,7 @@ void initializeTypes(Type Types[]){
     fclose(file);
 }
 
-void initializeMoves(int *moveCount, Move **Moves){
+void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
     char line[256];
     int count = 0;
     FILE *fptr = fopen("moves.txt", "r");
@@ -46,6 +46,19 @@ void initializeMoves(int *moveCount, Move **Moves){
     rewind(fptr);
     for(int i=0; i<count; i++){
         fscanf(fptr, "%s %s %s %f", list[i].name, typeName, categoryName, &list[i].power);
+        for(int j=0; j<18; j++){
+            if(strcmp(typeName, Types[j].name) == 0){
+                list[i].type = Types[j];
+            }
+        }
+        if(strcmp(categoryName, "Physical")==0){
+            list[i].category = Physical_Attack;
+            list[i].range = 2;
+        } else {    
+            list[i].category = Special_Attack;
+            list[i].range = 4; 
+        }
+
     }
     *Moves = list;
     fclose(fptr);
