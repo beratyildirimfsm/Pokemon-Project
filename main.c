@@ -4,16 +4,17 @@
    
 int main() {
    Type Types[18];
-   initializeTypes(Types);
 
    Move *Moves;
    int moveCount;
-   initializeMoves(&moveCount, &Moves, Types);
 
    Pokemon *Pokemons;
    int pokemonCount;
-   initializePokemons(&pokemonCount, &Pokemons, Types, Moves, moveCount);
-   
+
+   Player Player1;
+   Player Player2;
+   initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
+
    free(Moves);
    free(Pokemons);
 

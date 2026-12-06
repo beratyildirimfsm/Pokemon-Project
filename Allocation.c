@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "Engine.h"
 
 void initializeTypes(Type Types[]){
@@ -125,4 +126,57 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
     }
     *Pokemons = list;
     fclose(tr);
+}
+
+void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, int *pokemonCount, Player *Player1, Player *Player2){
+    srand(time(NULL));
+    initializeTypes(Types);
+    initializeMoves(moveCount, Moves, Types);
+    initializePokemons(pokemonCount, Pokemons, Types, *Moves, *moveCount);
+
+    Pokemon *list = *Pokemons;
+    int count = *pokemonCount;
+
+    strcpy(Player1->name, "PlayerA");
+    Player1->currentIndex = 1;
+    Player1->position.x = 0;
+    Player1->position.y = 4;
+
+    int chosen[6];
+    int m = 0;
+    while (m < 6) {
+        int index = rand() % count;
+        int same = 0;
+        for (int k = 0; k < m; k++) {
+            if (chosen[k] == index) {
+                same = 1;
+            }
+        }
+        if (same == 0) {
+            chosen[m] = index;
+            Player1->Pokemons[m] = list[index];
+            m++;
+        }
+    }
+
+    strcpy(Player2->name, "PlayerB");
+    Player2->currentIndex = 1;
+    Player2->position.x = 9;
+    Player2->position.y = 4;
+
+    m = 0;
+    while (m < 6) {
+        int index = rand() % count;
+        int same = 0;
+        for (int k = 0; k < m; k++) {
+            if (chosen[k] == index) {
+                same = 1;
+            }
+        }
+        if (same == 0) {
+            chosen[m] = index;
+            Player2->Pokemons[m] = list[index];
+            m++;
+        }
+    }
 }
