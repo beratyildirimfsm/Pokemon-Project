@@ -88,6 +88,7 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
     rewind(tr);
     for(int i=0; i<count; i++){
         fscanf(tr, "%s %s %s %d %d %d %d %d %d", list[i].name, type1Name, type2Name, &list[i].maxHP, &list[i].attack, &list[i].defense, &list[i].spAtk, &list[i].spDef, &list[i].speed);
+        list[i].currentHP = list[i].maxHP;
         for(int j=0; j<18; j++){
             if(strcmp(type1Name, Types[j].name) == 0){
                 list[i].types[0] = Types[j];
