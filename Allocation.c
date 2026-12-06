@@ -243,8 +243,25 @@ int askChoice(Player *Player) {
     askDetails(Player1, Player2, choice1, &pick1, &target1);
     askDetails(Player2, Player1, choice2, &pick2, &target2);
 
-    printf("%d %d (%d,%d) | %d %d (%d,%d)\n", choice1, pick1, target1.x, target1.y, choice2, pick2, target2.x, target2.y);    
-}
+if (choice1 == 2) {
+        Player1->currentIndex = pick1;
+    }
+    if (choice2 == 2) {
+        Player2->currentIndex = pick2;
+    }
+
+    int speed1 = Player1->Pokemons[Player1->currentIndex - 1].speed;
+    int speed2 = Player2->Pokemons[Player2->currentIndex - 1].speed;
+
+    if (speed1 >= speed2) {
+        movePlayer(Player1, Player2, choice1, target1);
+        movePlayer(Player2, Player1, choice2, target2);
+    } else {
+        movePlayer(Player2, Player1, choice2, target2);
+        movePlayer(Player1, Player2, choice1, target1);
+    }
+
+    printf("%d (%d,%d) | %d (%d,%d)\n", Player1->currentIndex, Player1->position.x, Player1->position.y, Player2->currentIndex, Player2->position.x, Player2->position.y);}
 
     void askDetails(Player *me, Player *other, int choice, int *pick, Position *target) {
     int i = me->currentIndex - 1;
@@ -271,6 +288,15 @@ int askChoice(Player *Player) {
             if (target->x >= 0 && target->x <= 9 && target->y >= 0 && target->y <= 9 && d >= 1 && d <= 3 && (target->x != other->position.x || target->y != other->position.y)) {
                 valid = 1;
             }
+        }
+    }
+}
+    void movePlayer(Player *me, Player *other, int choice, Position target) {
+        if (choice == 3) {
+           if (target.x == other->position.x && target.y == other->position.y) {
+            printf("%s cannot move, the cell is taken.\n", me->name);
+        } else {
+            me->position = target;
         }
     }
 }
