@@ -63,4 +63,7 @@ void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, 
 int calculateDistance(Position a, Position b);
 void printBoard(Player *Player1, Player *Player2);
 
+void freeMemory(Move *Moves, Pokemon *Pokemons);
+
+
 #endif

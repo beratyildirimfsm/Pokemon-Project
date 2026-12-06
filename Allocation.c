@@ -213,3 +213,8 @@ void printBoard(Player *Player1, Player *Player2) {
     printf("2: %s HP %d/%d (%d,%d)\n", Player2->Pokemons[i2].name, Player2->Pokemons[i2].currentHP, Player2->Pokemons[i2].maxHP, Player2->position.x, Player2->position.y);
     printf("Distance: %d\n", calculateDistance(Player1->position, Player2->position));
 }
+
+    void freeMemory(Move *Moves, Pokemon *Pokemons) {
+    free(Moves);
+    free(Pokemons);
+}
