@@ -180,3 +180,36 @@ void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, 
         }
     }
 }
+
+int calculateDistance(Position a, Position b) {
+    int dx = a.x - b.x;
+    if (dx < 0) {
+        dx = -dx;
+    }
+    int dy = a.y - b.y;
+    if (dy < 0) {
+        dy = -dy;
+    }
+    return dx + dy;
+}
+void printBoard(Player *Player1, Player *Player2) {
+    printf("  0 1 2 3 4 5 6 7 8 9\n");
+    for (int y = 0; y < 10; y++) {
+        printf("%d", y);
+        for (int x = 0; x < 10; x++) {
+            if (x == Player1->position.x && y == Player1->position.y) {
+                printf(" 1");
+            } else if (x == Player2->position.x && y == Player2->position.y) {
+                printf(" 2");
+            } else {
+                printf(" .");
+            }
+        }
+        printf("\n");
+    }
+    int i1 = Player1->currentIndex - 1;
+    int i2 = Player2->currentIndex - 1;
+    printf("1: %s HP %d/%d (%d,%d)\n", Player1->Pokemons[i1].name, Player1->Pokemons[i1].currentHP, Player1->Pokemons[i1].maxHP, Player1->position.x, Player1->position.y);
+    printf("2: %s HP %d/%d (%d,%d)\n", Player2->Pokemons[i2].name, Player2->Pokemons[i2].currentHP, Player2->Pokemons[i2].maxHP, Player2->position.x, Player2->position.y);
+    printf("Distance: %d\n", calculateDistance(Player1->position, Player2->position));
+}
