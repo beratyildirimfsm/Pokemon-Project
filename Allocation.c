@@ -64,7 +64,7 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
     fclose(fptr); 
 }
 
-    void initializePokemons(int *pokemonCount, Pokemon **Pokemons, Type Types[]){
+    void initializePokemons(int *pokemonCount, Pokemon **Pokemons, Type Types[], Move *Moves, int moveCount){
     char line[256];
     int count = 0;
     FILE *tr = fopen("pokemon.txt", "r");
@@ -104,6 +104,24 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
                 list[i].types[1].effects[k].multiplier = 1;
                 }
             }
+            int chosen[4];
+            int m = 0;
+            while (m<4)
+            {
+                int index= rand() % moveCount;
+                int same = 0;
+                for(int k=0; k<m; k++){
+                    if(chosen[k] == index){
+                        same=1;
+                    }
+                }
+                if(same==0){
+                    chosen[m]=index;
+                    list[i].moves[m] = Moves[index];
+                    m++;
+                }
+            }
+            
     }
     *Pokemons = list;
     fclose(tr);
