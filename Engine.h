@@ -68,4 +68,5 @@ void freeMemory(Move *Moves, Pokemon *Pokemons);
 int askChoice(Player *Player);
 void playRound(Player *Player1, Player *Player2);
 
+void askDetails(Player *me, Player *other, int choice, int *pick, Position *target);
 #endif

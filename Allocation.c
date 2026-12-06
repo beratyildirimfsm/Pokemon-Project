@@ -235,5 +235,42 @@ int askChoice(Player *Player) {
     int choice1 = askChoice(Player1);
     int choice2 = askChoice(Player2);
 
-    printf("%d %d\n", choice1, choice2);
+    int pick1 = 0;
+    int pick2 = 0;
+    Position target1 = Player1->position;
+    Position target2 = Player2->position;
+
+    askDetails(Player1, Player2, choice1, &pick1, &target1);
+    askDetails(Player2, Player1, choice2, &pick2, &target2);
+
+    printf("%d %d (%d,%d) | %d %d (%d,%d)\n", choice1, pick1, target1.x, target1.y, choice2, pick2, target2.x, target2.y);    
+}
+
+    void askDetails(Player *me, Player *other, int choice, int *pick, Position *target) {
+    int i = me->currentIndex - 1;
+        if (choice == 1) {
+            for (int k = 0; k < 4; k++) {
+                printf("%d - %s (range %d)\n", k + 1, me->Pokemons[i].moves[k].name, me->Pokemons[i].moves[k].range);
+        }
+        printf("Please select a move: ");
+        scanf("%d", pick);
+    } else if (choice == 2) {
+        for (int k = 0; k < 6; k++) {
+            if (me->Pokemons[k].currentHP > 0) {
+                printf("%d - %s\n", k + 1, me->Pokemons[k].name);
+            }
+        }
+        printf("Please select a Pokemon to switch: ");
+        scanf("%d", pick);
+    } else {
+        int valid = 0;
+        while (valid == 0) {
+            printf("Please enter target x and y: ");
+            scanf("%d %d", &target->x, &target->y);
+            int d = calculateDistance(me->position, *target);
+            if (target->x >= 0 && target->x <= 9 && target->y >= 0 && target->y <= 9 && d >= 1 && d <= 3 && (target->x != other->position.x || target->y != other->position.y)) {
+                valid = 1;
+            }
+        }
+    }
 }
