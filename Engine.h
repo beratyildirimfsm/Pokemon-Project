@@ -65,5 +65,7 @@ void printBoard(Player *Player1, Player *Player2);
 
 void freeMemory(Move *Moves, Pokemon *Pokemons);
 
+int askChoice(Player *Player);
+void playRound(Player *Player1, Player *Player2);
 
 #endif

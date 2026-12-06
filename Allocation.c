@@ -218,3 +218,22 @@ void printBoard(Player *Player1, Player *Player2) {
     free(Moves);
     free(Pokemons);
 }
+
+int askChoice(Player *Player) {
+    int choice;
+    printf("%s, choose your action:\n", Player->name);
+    printf("1 - Attack\n");
+    printf("2 - Change Pokemon\n");
+    printf("3 - Move\n");
+    scanf("%d", &choice);
+    return choice;
+}
+
+    void playRound(Player *Player1, Player *Player2) {
+    printBoard(Player1, Player2);
+
+    int choice1 = askChoice(Player1);
+    int choice2 = askChoice(Player2);
+
+    printf("%d %d\n", choice1, choice2);
+}

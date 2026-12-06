@@ -15,7 +15,7 @@ int main() {
    Player Player2;
    initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
 
-   printBoard(&Player1, &Player2);
+   playRound(&Player1, &Player2);
 
    freeMemory(Moves, Pokemons);
 
