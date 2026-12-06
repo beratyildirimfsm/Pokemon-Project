@@ -219,17 +219,17 @@ void printBoard(Player *Player1, Player *Player2) {
     free(Pokemons);
 }
 
-int askChoice(Player *Player) {
-    int choice;
-    printf("%s, choose your action:\n", Player->name);
-    printf("1 - Attack\n");
-    printf("2 - Change Pokemon\n");
-    printf("3 - Move\n");
-    scanf("%d", &choice);
+    int askChoice(Player *Player) {
+     int choice;
+        printf("%s, choose your action:\n", Player->name);
+        printf("1 - Attack\n");
+         printf("2 - Change Pokemon\n");
+         printf("3 - Move\n");
+        scanf("%d", &choice);
     return choice;
 }
 
-    void playRound(Player *Player1, Player *Player2) {
+    void playRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber) {
     printBoard(Player1, Player2);
 
     int choice1 = askChoice(Player1);
@@ -243,7 +243,7 @@ int askChoice(Player *Player) {
     askDetails(Player1, Player2, choice1, &pick1, &target1);
     askDetails(Player2, Player1, choice2, &pick2, &target2);
 
-if (choice1 == 2) {
+    if (choice1 == 2) {
         Player1->currentIndex = pick1;
     }
     if (choice2 == 2) {
@@ -263,10 +263,17 @@ if (choice1 == 2) {
 
     char text1[90] = "";
     char text2[90] = "";
-        applyDamage(Player1, Player2, choice1, pick1, choice2, pick2, text1, text2);
+        describeAction(Player1, choice1, target1, text1);
+        describeAction(Player2, choice2, target2, text2);
 
-          printf("%s | %s\n", text1, text2);
-    }     
+     applyDamage(Player1, Player2, choice1, pick1, choice2, pick2, text1, text2);
+
+     checkFaint(Player1, text1);
+     checkFaint(Player2, text2);
+
+     log->roundNumber = roundNumber;
+        sprintf(log->summary, "%s - %s", text1, text2);
+    }
     void askDetails(Player *me, Player *other, int choice, int *pick, Position *target) {
     int i = me->currentIndex - 1;
         if (choice == 1) {
@@ -362,6 +369,36 @@ void applyDamage(Player *Player1, Player *Player2, int choice1, int pick1, int c
         }
         if (choice1 == 1 && t1->currentHP > 0) {
             attackOnce(Player1, Player2, pick1, text1);
+        }
+    }
+}
+
+void describeAction(Player *me, int choice, Position target, char text[]) {
+    Pokemon *t = &me->Pokemons[me->currentIndex - 1];
+    if (choice == 2) {
+        sprintf(text, "%s switched to %s", me->name, t->name);
+    } else if (choice == 3) {
+        if (me->position.x == target.x && me->position.y == target.y) {
+            sprintf(text, "%s moved to (%d,%d)", t->name, target.x, target.y);
+        } else {
+            sprintf(text, "%s could not move", t->name);
+        }
+    }
+}
+
+    void checkFaint(Player *me, char text[]) {
+         Pokemon *t = &me->Pokemons[me->currentIndex - 1];
+            if (t->currentHP <= 0) {
+              printf("%s fainted!\n", t->name);
+              if (strlen(text) == 0) {
+            sprintf(text, "%s fainted", t->name);
+        }
+        int found = 0;
+        for (int k = 0; k < 6; k++) {
+            if (found == 0 && me->Pokemons[k].currentHP > 0) {
+                me->currentIndex = k + 1;
+                found = 1;
+            }
         }
     }
 }

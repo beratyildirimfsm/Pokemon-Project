@@ -66,7 +66,7 @@ void printBoard(Player *Player1, Player *Player2);
 void freeMemory(Move *Moves, Pokemon *Pokemons);
 
 int askChoice(Player *Player);
-void playRound(Player *Player1, Player *Player2);
+void playRound(Player *Player1, Player *Player2, RoundLog *log, int roundNumber);
 
 void askDetails(Player *me, Player *other, int choice, int *pick, Position *target);
 void movePlayer(Player *me, Player *other, int choice, Position target);
@@ -74,4 +74,7 @@ void movePlayer(Player *me, Player *other, int choice, Position target);
 float typeEffect(Type from, Type to);
 void attackOnce(Player *attacker, Player *defender, int pick, char text[]);
 void applyDamage(Player *Player1, Player *Player2, int choice1, int pick1, int choice2, int pick2, char text1[], char text2[]);
+
+void describeAction(Player *me, int choice, Position target, char text[]);
+void checkFaint(Player *me, char text[]);
 #endif
