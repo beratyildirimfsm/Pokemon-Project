@@ -9,7 +9,7 @@ int main() {
    Move *Moves;
    int moveCount;
    initializeMoves(&moveCount, &Moves, Types);
-
+   
    free(Moves);
    return 0;
 } 

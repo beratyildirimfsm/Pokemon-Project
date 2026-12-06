@@ -55,8 +55,8 @@ typedef struct RoundLog {
     char summary[200];
 } RoundLog;
 
-
 void initializeTypes(Type Types[]);
 void initializeMoves(int *moveCount, Move **Moves, Type Types[]);
+void initializePokemons(int *pokemonCount, Pokemon **Pokemons, Type Types[]);
 
 #endif

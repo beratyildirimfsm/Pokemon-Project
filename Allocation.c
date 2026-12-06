@@ -61,6 +61,48 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
 
     }
     *Moves = list;
-    fclose(fptr);
-}    
+    fclose(fptr); 
+}
+
+    void initializePokemons(int *pokemonCount, Pokemon **Pokemons, Type Types[]){
+    char line[256];
+    int count = 0;
+    FILE *tr = fopen("pokemon.txt", "r");
+    if(tr == NULL){
+        printf("Error opening pokemon.txt file. The program will now exit.\n");
+        exit(1);
+    }
+    while(fgets(line, sizeof(line), tr) != NULL){
+        count++;
+    }
+    *pokemonCount = count;
+
+    Pokemon *list;
+    list = (Pokemon *)malloc(count * sizeof(Pokemon));
+    if (list == NULL) {
+    printf("Memory is not allocated. The program will now exit.\n");
+    exit(1);
+}   
+    char type1Name[40];
+    char type2Name[40];
+    rewind(tr);
+    for(int i=0; i<count; i++){
+        fscanf(tr, "%s %s %s %d %d %d %d %d %d", list[i].name, type1Name, type2Name, &list[i].maxHP, &list[i].attack, &list[i].defense, &list[i].spAtk, &list[i].spDef, &list[i].speed);
+        for(int j=0; j<18; j++){
+            if(strcmp(type1Name, Types[j].name) == 0){
+                list[i].types[0] = Types[j];
+            }
+            
+            if(strcmp(type2Name, Types[j].name) == 0){
+                list[i].types[1] = Types[j];
+            }
+            if (strcmp(type2Name, "-") == 0) {
+                strcpy(list[i].types[1].name, "None");
+             }
+
+        }
+    }
+    *Pokemons = list;
+    fclose(tr);
+}
 
