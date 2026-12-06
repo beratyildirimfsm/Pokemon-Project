@@ -15,8 +15,9 @@ int main() {
    Player Player2;
    initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
 
-   playRound(&Player1, &Player2);
-   
+   for (int r = 0; r < 3; r++) {
+      playRound(&Player1, &Player2);
+   }   
    freeMemory(Moves, Pokemons);
 
 

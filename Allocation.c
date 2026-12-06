@@ -261,8 +261,12 @@ if (choice1 == 2) {
         movePlayer(Player1, Player2, choice1, target1);
     }
 
-    printf("%d (%d,%d) | %d (%d,%d)\n", Player1->currentIndex, Player1->position.x, Player1->position.y, Player2->currentIndex, Player2->position.x, Player2->position.y);}
+    char text1[90] = "";
+    char text2[90] = "";
+        applyDamage(Player1, Player2, choice1, pick1, choice2, pick2, text1, text2);
 
+          printf("%s | %s\n", text1, text2);
+    }     
     void askDetails(Player *me, Player *other, int choice, int *pick, Position *target) {
     int i = me->currentIndex - 1;
         if (choice == 1) {
@@ -297,6 +301,67 @@ if (choice1 == 2) {
             printf("%s cannot move, the cell is taken.\n", me->name);
         } else {
             me->position = target;
+        }
+    }
+}
+
+float typeEffect(Type from, Type to) {
+    for (int k = 0; k < 19; k++) {
+        if (strcmp(from.effects[k].defName, to.name) == 0) {
+            return from.effects[k].multiplier;
+        }
+    }
+    return 1;
+}
+
+void attackOnce(Player *attacker, Player *defender, int pick, char text[]) {
+    Pokemon *a = &attacker->Pokemons[attacker->currentIndex - 1];
+    Pokemon *d = &defender->Pokemons[defender->currentIndex - 1];
+    Move move = a->moves[pick - 1];
+
+    int distance = calculateDistance(attacker->position, defender->position);
+    if (distance > move.range) {
+        printf("%s is out of range! (distance %d, range %d)\n", move.name, distance, move.range);
+        sprintf(text, "%s missed with %s", a->name, move.name);
+    } else {
+        float attack;
+        float defense;
+        if (move.category == Physical_Attack) {
+            attack = a->attack;
+            defense = d->defense;
+        } else {
+            attack = a->spAtk;
+            defense = d->spDef;
+        }
+        float rate1 = typeEffect(move.type, d->types[0]);
+        float rate2 = typeEffect(move.type, d->types[1]);
+        float bonus = 1;
+        if (strcmp(move.type.name, a->types[0].name) == 0 || strcmp(move.type.name, a->types[1].name) == 0) {
+            bonus = 1.5;
+        }
+        int damage = move.power * attack / defense * rate1 * rate2 * bonus;
+        d->currentHP = d->currentHP - damage;
+        sprintf(text, "%s used %s (%d damage)", a->name, move.name, damage);
+    }
+}
+
+void applyDamage(Player *Player1, Player *Player2, int choice1, int pick1, int choice2, int pick2, char text1[], char text2[]) {
+    Pokemon *t1 = &Player1->Pokemons[Player1->currentIndex - 1];
+    Pokemon *t2 = &Player2->Pokemons[Player2->currentIndex - 1];
+
+    if (t1->speed >= t2->speed) {
+        if (choice1 == 1) {
+            attackOnce(Player1, Player2, pick1, text1);
+        }
+        if (choice2 == 1 && t2->currentHP > 0) {
+            attackOnce(Player2, Player1, pick2, text2);
+        }
+    } else {
+        if (choice2 == 1) {
+            attackOnce(Player2, Player1, pick2, text2);
+        }
+        if (choice1 == 1 && t1->currentHP > 0) {
+            attackOnce(Player1, Player2, pick1, text1);
         }
     }
 }
