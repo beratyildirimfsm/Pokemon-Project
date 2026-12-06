@@ -97,13 +97,14 @@ void initializeMoves(int *moveCount, Move **Moves, Type Types[]){
             if(strcmp(type2Name, Types[j].name) == 0){
                 list[i].types[1] = Types[j];
             }
-            if (strcmp(type2Name, "-") == 0) {
+        }       
+                if(strcmp(type2Name, "-") == 0){
                 strcpy(list[i].types[1].name, "None");
-             }
-
-        }
+                for (int k = 0; k < 19; k++) {
+                list[i].types[1].effects[k].multiplier = 1;
+                }
+            }
     }
     *Pokemons = list;
     fclose(tr);
 }
-
