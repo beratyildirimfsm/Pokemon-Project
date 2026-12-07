@@ -402,3 +402,42 @@ void describeAction(Player *me, int choice, Position target, char text[]) {
         }
     }
 }
+
+int hasAlive(Player *me) {
+    int alive = 0;
+    for (int k = 0; k < 6; k++) {
+        if (me->Pokemons[k].currentHP > 0) {
+            alive = 1;
+        }
+    }
+    return alive;
+}
+
+    void game(Player *Player1, Player *Player2) {
+        RoundLog *history = NULL;
+        int roundCount = 0;
+
+        while (hasAlive(Player1) == 1 && hasAlive(Player2) == 1) {
+            RoundLog *temp = (RoundLog *)realloc(history, (roundCount + 1) * sizeof(RoundLog));
+             if (temp == NULL) {
+                printf("Memory is not allocated. The program will now exit.\n");
+                free(history);
+                exit(1);
+        }
+        history = temp;
+        playRound(Player1, Player2, &history[roundCount], roundCount + 1);
+        roundCount++;
+    }
+
+            if (hasAlive(Player1) == 1) {
+            printf("%s wins!\n", Player1->name);
+            } else {
+                printf("%s wins!\n", Player2->name);
+    }
+
+            printf("Battle history:\n");
+        for (int i = 0; i < roundCount; i++) {
+        printf("Round %d: %s\n", history[i].roundNumber, history[i].summary);
+    }
+    free(history);
+}

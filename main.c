@@ -15,12 +15,8 @@ int main() {
    Player Player2;
    initialize(Types, &Moves, &moveCount, &Pokemons, &pokemonCount, &Player1, &Player2);
   
-   RoundLog log;
-   for (int r = 0; r < 3; r++) {
-      playRound(&Player1, &Player2, &log, r + 1);
-      printf("%d: %s\n", log.roundNumber, log.summary);
-   }
+   game(&Player1, &Player2);
    freeMemory(Moves, Pokemons);
-
+   
    return 0;
 } 

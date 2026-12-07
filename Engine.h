@@ -77,4 +77,7 @@ void applyDamage(Player *Player1, Player *Player2, int choice1, int pick1, int c
 
 void describeAction(Player *me, int choice, Position target, char text[]);
 void checkFaint(Player *me, char text[]);
+
+int hasAlive(Player *me);
+void game(Player *Player1, Player *Player2);
 #endif
