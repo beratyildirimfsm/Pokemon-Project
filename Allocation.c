@@ -142,7 +142,7 @@ void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, 
     Player1->position.x = 0;
     Player1->position.y = 4;
 
-    int chosen[6];
+    int chosen[12];
     int m = 0;
     while (m < 6) {
         int index = rand() % count;
@@ -164,8 +164,8 @@ void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, 
     Player2->position.x = 9;
     Player2->position.y = 4;
 
-    m = 0;
-    while (m < 6) {
+    m = 6;
+    while (m < 12) {
         int index = rand() % count;
         int same = 0;
         for (int k = 0; k < m; k++) {
@@ -175,7 +175,7 @@ void initialize(Type Types[], Move **Moves, int *moveCount, Pokemon **Pokemons, 
         }
         if (same == 0) {
             chosen[m] = index;
-            Player2->Pokemons[m] = list[index];
+            Player2->Pokemons[m-6] = list[index];
             m++;
         }
     }
