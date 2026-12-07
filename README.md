@@ -15,3 +15,5 @@ gcc -Wall -Werror -Wextra *.c -o project
 ./project
 ```
 
+### Note
+The function that plays one round is named `playRound` instead of `round` because `round` is already a C library function and the compile command above with `-Werror` does not allow using that name again.
