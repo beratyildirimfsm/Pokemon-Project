@@ -225,7 +225,7 @@ void printBoard(Player *Player1, Player *Player2) {
         printf("1 - Attack\n");
          printf("2 - Change Pokemon\n");
          printf("3 - Move\n");
-        scanf("%d", &choice);
+        choice = readNumber(1, 3);    
     return choice;
 }
 
@@ -281,7 +281,7 @@ void printBoard(Player *Player1, Player *Player2) {
                 printf("%d - %s (range %d)\n", k + 1, me->Pokemons[i].moves[k].name, me->Pokemons[i].moves[k].range);
         }
         printf("Please select a move: ");
-        scanf("%d", pick);
+        *pick = readNumber(1, 4);
     } else if (choice == 2) {
         for (int k = 0; k < 6; k++) {
             if (me->Pokemons[k].currentHP > 0) {
@@ -289,12 +289,17 @@ void printBoard(Player *Player1, Player *Player2) {
             }
         }
         printf("Please select a Pokemon to switch: ");
-        scanf("%d", pick);
+            *pick = readNumber(1, 6);
+            while (me->Pokemons[*pick - 1].currentHP <=0) {
+                printf("That Pokemon has died. Please select another Pokemon: ");
+                *pick = readNumber(1, 6);
+            }
     } else {
         int valid = 0;
         while (valid == 0) {
             printf("Please enter target x and y: ");
-            scanf("%d %d", &target->x, &target->y);
+            target->x = readNumber(0, 9); 
+            target->y = readNumber(0, 9);
             int d = calculateDistance(me->position, *target);
             if (target->x >= 0 && target->x <= 9 && target->y >= 0 && target->y <= 9 && d >= 1 && d <= 3 && (target->x != other->position.x || target->y != other->position.y)) {
                 valid = 1;
