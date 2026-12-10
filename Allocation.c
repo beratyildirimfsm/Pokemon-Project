@@ -441,3 +441,22 @@ int hasAlive(Player *me) {
     }
     free(history);
 }
+
+    int readNumber(int min, int max) {
+    int number;
+    while (1) {
+        int result = scanf("%d", &number);
+        if (result == EOF) {
+            printf("\nInput ended. The program will now exit.\n");
+            exit(1);
+        }
+        if (result == 1 && number >= min && number <= max) {
+            return number;
+        }
+        printf("Invalid input. Please enter a number between %d and %d.\n", min, max);
+        int c = getchar();
+        while (c != '\n' && c != EOF) {
+            c = getchar();
+        }
+    }
+}
